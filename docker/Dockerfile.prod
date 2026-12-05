@@ -29,6 +29,7 @@ COPY ./Gemfile.lock /app/Gemfile.lock
 COPY ./enterprise /app/enterprise
 COPY ./public /app/public
 COPY ./config /app/config
+COPY ./docs /app/docs
 COPY ./theme /app/theme
 COPY ./tailwind.config.js /app/tailwind.config.js
 COPY ./vite.config.mts /app/vite.config.mts

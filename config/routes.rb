@@ -15,6 +15,8 @@ Rails.application.routes.draw do
     root to: 'home#index'
     get '/privacy-policy', to: 'home#privacy_policy'
     get '/terms-of-service', to: 'home#terms_of_service'
+    get '/docs/sitemap.xml', to: 'docs#sitemap', as: :docs_sitemap, format: false, defaults: { format: :xml }
+    get '/docs(/*path)', to: 'docs#show', as: :docs, format: false
 
     get '/app', to: 'dashboard#index'
     get '/app/*params', to: 'dashboard#index'

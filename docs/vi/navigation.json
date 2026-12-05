@@ -1,0 +1,90 @@
+{
+  "introduction": {
+    "title": "Phần 1: Giới thiệu Shopiz",
+    "items": [
+      "overview",
+      "quick-start"
+    ]
+  },
+  "features": {
+    "title": "Phần 2: Tính năng",
+    "items": [
+      "omnichannel-inbox",
+      "global-search",
+      "merge-conversations",
+      "auto-detect-info",
+      "conversation-utilities",
+      "team-management",
+      "custom-roles",
+      "agent-assignment",
+      "contact-management",
+      "custom-attributes",
+      "labels-segments",
+      "orders-products",
+      "payments",
+      "ai-copilot",
+      "knowledge-base",
+      "behavior-control",
+      "canned-responses",
+      "macros",
+      "automations",
+      "auto-follow-up",
+      "messaging-channels",
+      "comment-management",
+      "app-integrations",
+      "reports-dashboard",
+      "sla-management",
+      "broadcast-campaigns",
+      "audit-logs"
+    ]
+  },
+  "user-guides": {
+    "title": "Phần 3: Hướng dẫn sử dụng",
+    "items": [
+      "shopiz-ai/understanding-ai-agent",
+      "shopiz-ai/create-and-config-ai",
+      "shopiz-ai/writing-ai-workflows",
+      "shopiz-ai/training-knowledge-base",
+      "shopiz-ai/industry-scenarios",
+      "channels/facebook",
+      "channels/instagram",
+      "channels/zalo-oa",
+      "channels/zalo-oa-templates",
+      "channels/zalo-personal",
+      "channels/tiktok",
+      "channels/tiktok-shop",
+      "channels/telegram",
+      "channels/line",
+      "channels/whatsapp",
+      "channels/website-live-chat",
+      "integrations/shopify",
+      "integrations/woocommerce",
+      "integrations/kiotviet",
+      "integrations/omicall",
+      "integrations/google-calendar",
+      "integrations/gmail-notifications",
+      "integrations/slack",
+      "integrations/linear",
+      "integrations/notion",
+      "integrations/webhooks",
+      "integrations/dashboard-apps",
+      "workflows/basic-setup-scenario",
+      "workflows/complaint-handling-scenario",
+      "workflows/sales-conversion-scenario"
+    ]
+  },
+  "self-hosting": {
+    "title": "Phần 4: Tự triển khai",
+    "items": [
+      "installation",
+      "configuration"
+    ]
+  },
+  "policies": {
+    "title": "Phần 5: Chính sách",
+    "items": [
+      "privacy-policy",
+      "terms-of-service"
+    ]
+  }
+}

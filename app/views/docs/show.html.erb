@@ -1,0 +1,60 @@
+<% content_for :title, "#{@page.title} - Tài liệu Shopiz" %>
+<% content_for :description, @page.description.presence || "Hướng dẫn sử dụng Shopiz: #{@page.title}" %>
+
+<% nav = capture do %>
+  <% @sections.each do |section| %>
+    <div class="mb-6">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400"><%= section.title %></p>
+      <ul class="space-y-0.5">
+        <% section.pages.each do |page| %>
+          <li>
+            <a href="<%= docs_path(path: page.slug) %>"
+               class="block rounded-md px-3 py-1.5 text-sm transition <%= page == @page ? 'bg-primary-50 font-medium text-primary-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">
+              <%= page.title %>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="container mx-auto px-4 py-8 lg:py-12">
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2"><%= nav %></nav>
+    </aside>
+
+    <div class="min-w-0">
+      <details class="mb-6 rounded-xl border border-slate-200 bg-white lg:hidden">
+        <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">Mục lục tài liệu</summary>
+        <nav class="border-t border-slate-200 px-2 py-4"><%= nav %></nav>
+      </details>
+
+      <article class="prose prose-slate max-w-none rounded-2xl border border-slate-200 bg-white p-6 md:p-10 prose-headings:scroll-mt-24 prose-a:text-primary-600 prose-img:rounded-lg prose-code:before:content-none prose-code:after:content-none prose-pre:overflow-x-auto">
+        <%= @page.html.html_safe %>
+      </article>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <% if @prev_page %>
+          <a href="<%= docs_path(path: @prev_page.slug) %>" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-primary-400">
+            <span class="block text-xs text-slate-400">← Trang trước</span>
+            <span class="font-medium text-slate-800"><%= @prev_page.title %></span>
+          </a>
+        <% else %>
+          <span></span>
+        <% end %>
+        <% if @next_page %>
+          <a href="<%= docs_path(path: @next_page.slug) %>" class="rounded-xl border border-slate-200 bg-white p-4 text-right transition hover:border-primary-400">
+            <span class="block text-xs text-slate-400">Trang sau →</span>
+            <span class="font-medium text-slate-800"><%= @next_page.title %></span>
+          </a>
+        <% end %>
+      </div>
+
+      <p class="mt-6 text-sm text-slate-400">
+        <a href="https://github.com/iamlehuyphuong/shopiz/edit/main/docs/vi/<%= @page.slug %>.md" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600">Chỉnh sửa trang này trên GitHub</a>
+      </p>
+    </div>
+  </div>
+</div>
