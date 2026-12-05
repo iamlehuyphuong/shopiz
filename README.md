@@ -8,6 +8,8 @@ Shopiz is a fork of [Chatwoot](https://github.com/chatwoot/chatwoot). It keeps C
 
 > **Tiếng Việt:** Shopiz là nền tảng chat đa kênh mã nguồn mở dành cho người bán hàng online tại Việt Nam, phát triển dựa trên Chatwoot. Shopiz gom tin nhắn từ Zalo (OA và cá nhân), Facebook, Instagram, TikTok và website về một hộp thư chung, có trợ lý AI tư vấn bán hàng, tạo đơn và thu tiền qua mã QR (SePay, PayOS, Tingee) ngay trong cuộc hội thoại. Bạn có thể tự cài đặt (self-host) theo hướng dẫn bên dưới. Báo lỗi hoặc góp ý tại [GitHub Issues](https://github.com/iamlehuyphuong/shopiz/issues).
 
+**Documentation (Vietnamese):** [shopiz.pro/docs](https://shopiz.pro/docs). It covers every channel, sales and payment feature, and [self-hosting](https://shopiz.pro/docs/self-hosting/installation).
+
 ## What Shopiz adds on top of Chatwoot
 
 ### Channels
@@ -64,7 +66,7 @@ bundle exec rails db:seed     # optional sample data
 pnpm dev                      # or: overmind start -f Procfile.dev
 ```
 
-The app runs at http://localhost:3005 (see `Procfile.dev`); set `FRONTEND_URL` in `.env` to match. `.env.example` lists every environment variable with a short description. Chatwoot's [environment variable reference](https://www.chatwoot.com/docs/self-hosted/configuration/environment-variables) also applies to Shopiz.
+The app runs at http://localhost:3005 (see `Procfile.dev`); set `FRONTEND_URL` in `.env` to match. `.env.example` lists every environment variable with a short description. The [configuration guide](https://shopiz.pro/docs/self-hosting/configuration) explains the keys and webhook URLs for Zalo, TikTok, Google and OpenAI. Chatwoot's [environment variable reference](https://www.chatwoot.com/docs/self-hosted/configuration/environment-variables) also applies to Shopiz.
 
 ### Self-hosting with Docker
 

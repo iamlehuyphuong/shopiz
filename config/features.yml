@@ -10,7 +10,7 @@
 - name: channel_facebook
   display_name: Facebook Channel
   enabled: true
-  help_url: https://help.shopiz.pro/hc/fb
+  help_url: /docs/user-guides/channels/facebook
 
 - name: ip_lookup
   display_name: IP Lookup
@@ -23,7 +23,7 @@
 - name: agent_bots
   display_name: Agent Bots
   enabled: false
-  help_url: https://help.shopiz.pro/hc/agent-bots
+  help_url: https://chwt.app/hc/agent-bots
 - name: macros
   display_name: Macros
   enabled: true
@@ -33,29 +33,29 @@
 - name: team_management
   display_name: Team Management
   enabled: true
-  help_url: https://help.shopiz.pro/hc/teams
+  help_url: /docs/features/team-management
 - name: inbox_management
   display_name: Inbox Management
   enabled: true
 - name: labels
   display_name: Labels
   enabled: true
-  help_url: https://help.shopiz.pro/hc/labels
+  help_url: /docs/features/labels-segments
 - name: custom_attributes
   display_name: Custom Attributes
   enabled: false
-  help_url: https://help.shopiz.pro/hc/custom-attributes
+  help_url: /docs/features/custom-attributes
 - name: automations
   display_name: Automations
   enabled: false
 - name: canned_responses
   display_name: Canned Responses
   enabled: true
-  help_url: https://help.shopiz.pro/hc/canned
+  help_url: /docs/features/canned-responses
 - name: integrations
   display_name: Integrations
   enabled: true
-  help_url: https://help.shopiz.pro/hc/integrations
+  help_url: /docs/features/app-integrations
 - name: voice_recorder
   display_name: Voice Recorder
   enabled: true
@@ -68,11 +68,11 @@
 - name: campaigns
   display_name: Campaigns
   enabled: false
-  help_url: https://help.shopiz.pro/hc/campaigns
+  help_url: /docs/features/broadcast-campaigns
 - name: reports
   display_name: Reports
   enabled: true
-  help_url: https://help.shopiz.pro/hc/reports
+  help_url: /docs/features/reports-dashboard
 - name: crm
   display_name: CRM
   enabled: true
@@ -91,7 +91,6 @@
 - name: message_reply_to
   display_name: Message Reply To
   enabled: true
-  help_url: https://help.shopiz.pro/hc/reply-to
   deprecated: true
 - name: inbox_view
   display_name: Inbox View
@@ -101,7 +100,7 @@
   display_name: SLA
   enabled: true
   premium: true
-  help_url: https://help.shopiz.pro/hc/sla
+  help_url: /docs/features/sla-management
 - name: linear_integration
   display_name: Linear Integration
   enabled: true
@@ -168,24 +167,23 @@
 - name: channel_zalopersonal
   display_name: Zalo Personal Channel
   enabled: false
-  help_url: https://help.shopiz.pro/hc/zalo-personal
+  help_url: /docs/user-guides/channels/zalo-personal
 - name: channel_telegram
   display_name: Telegram Channel
   enabled: false
-  help_url: https://help.shopiz.pro/hc/telegram
+  help_url: /docs/user-guides/channels/telegram
 - name: channel_api
   display_name: API Channel
   enabled: false
   deprecated: true
-  help_url: https://help.shopiz.pro/hc/api
 - name: channel_whatsapp
   display_name: Whatsapp Channel
   enabled: false
-  help_url: https://help.shopiz.pro/hc/whatsapp
+  help_url: /docs/user-guides/channels/whatsapp
 - name: channel_tiktok_shop
   display_name: TikTok Shop Channel
   enabled: false
-  help_url: https://help.shopiz.pro/hc/tiktok-shop
+  help_url: /docs/user-guides/channels/tiktok-shop
 - name: channel_tiktok
   display_name: TikTok Channel
   enabled: true

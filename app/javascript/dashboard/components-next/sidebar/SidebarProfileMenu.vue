@@ -75,7 +75,7 @@ const menuItems = computed(() => {
       showOnCustomBrandedInstance: false,
       label: t('SIDEBAR_ITEMS.DOCS'),
       icon: 'i-lucide-book',
-      link: 'https://help.shopiz.pro/hc/user-guide/en',
+      link: '/docs',
       nativeLink: true,
       target: '_blank',
     },

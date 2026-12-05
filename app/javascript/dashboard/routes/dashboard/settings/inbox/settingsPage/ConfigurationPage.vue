@@ -301,7 +301,7 @@ export default {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://www.shopiz.pro/docs/product/channels/live-chat/sdk/identity-validation/"
+              href="https://www.chatwoot.com/docs/product/channels/live-chat/sdk/identity-validation/"
               class="text-n-orange-11 hover:underline text-label-small"
             >
               {{
