@@ -90,7 +90,10 @@
         "PROXY_USED": "Proxy in use:",
         "QR_PLACEHOLDER": "Your QR code will appear here",
         "QR_ERROR": "Unable to generate QR code. Please check your proxy and try again.",
-        "QR_NETWORK_ERROR": "Unable to connect to the server. Please check your network connection and try again."
+        "QR_NETWORK_ERROR": "Unable to connect to the server. Please check your network connection and try again.",
+        "LOGIN_SUCCESS": "Logged in. Loading your Zalo account...",
+        "LOGIN_FAILED": "Login failed: {error}",
+        "LOGIN_EXPIRED": "The QR code has expired. Please generate a new one."
       },
       "TIKTOK_SHOP": {
         "CONNECT_TIKTOK_SHOP": "Connect TikTok Shop",

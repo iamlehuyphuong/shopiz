@@ -70,6 +70,8 @@ The app runs at http://localhost:3005 (see `Procfile.dev`); set `FRONTEND_URL` i
 
 The production image is built from `docker/Dockerfile.prod` and published to `ghcr.io/iamlehuyphuong/shopiz`. To run it, start from `docker-compose.production.yaml` and change the `image` to the Shopiz image.
 
+The Zalo Personal channel needs the `zalo-gateway` service from the same compose file. Its image is built from `zalo_gateway/` and published to `ghcr.io/iamlehuyphuong/shopiz-zalo-gateway`; see [zalo_gateway/README.md](./zalo_gateway/README.md).
+
 ## Staying in sync with Chatwoot
 
 Shopiz regularly merges upstream Chatwoot releases. The current base version is in `VERSION_CW`. `sync-chatwoot.sh <tag>` prepares a branch from a Chatwoot release tag for merging.

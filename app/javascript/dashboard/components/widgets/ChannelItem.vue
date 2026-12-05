@@ -24,7 +24,7 @@ const hasInstagramConfigured = computed(() => {
 });
 
 const hasZaloPersonalConfigured = computed(() => {
-  return window.shopizConfig?.zaloApiUrl;
+  return window.shopizConfig?.zaloPersonalConfigured;
 });
 
 const hasZaloConfigured = computed(() => {

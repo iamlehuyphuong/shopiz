@@ -34,6 +34,19 @@ services:
     command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
     restart: always
 
+  # Zalo Personal gateway: one instance only (one listener per Zalo account), reachable only inside
+  # the compose network at http://zalo-gateway:3001. Sessions live in the zalo_data volume.
+  zalo-gateway:
+    image: ghcr.io/iamlehuyphuong/shopiz-zalo-gateway:latest
+    restart: always
+    environment:
+      - PORT=3001
+      - API_KEYS=${ZALO_API_KEY}
+      - WEBHOOK_SECRET=${ZALO_SECRET_KEY}
+      - WEBHOOK_URL=${FRONTEND_URL}/webhooks/zalo_personal
+    volumes:
+      - zalo_data:/app/data
+
   postgres:
     image: pgvector/pgvector:pg16
     restart: always
@@ -61,3 +74,4 @@ volumes:
   storage_data:
   postgres_data:
   redis_data:
+  zalo_data:

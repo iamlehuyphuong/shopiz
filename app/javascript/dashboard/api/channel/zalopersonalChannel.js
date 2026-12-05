@@ -20,6 +20,13 @@ class ZaloPersonalChannel extends ApiClient {
     );
   }
 
+  loginState(sessionId) {
+    return axios.get(
+      `${this.url.replace(this.resource, '')}channels/zalo_personal_channel/login_state`,
+      { params: { session_id: sessionId } }
+    );
+  }
+
   reauthorizeZaloOa({ omniauthToken, inboxId }) {
     return axios.post(`${this.baseUrl()}/zalopersonal/reauthorize_oa`, {
       omniauth_token: omniauthToken,

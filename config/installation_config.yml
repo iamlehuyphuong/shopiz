@@ -436,17 +436,17 @@
 # ------- Zalo Personal Channel Related Config ------- #
 - name: ZALO_API_KEY
   display_title: 'Zalo Personal API Key'
-  description: 'The API key used for authenticating requests to the Zalo Server'
+  description: 'The API key used for authenticating requests to the Zalo gateway (API_KEYS of the zalo-gateway service)'
   locked: false
   type: secret
 - name: ZALO_API_URL
   display_title: 'Zalo Personal API URL'
-  description: 'The base URL for Zalo Personal API'
-  value: 'https://personal-api.shopiz.pro'
+  description: 'The internal base URL of the Zalo gateway service'
+  value: 'http://zalo-gateway:3001'
   locked: false
 - name: ZALO_SECRET_KEY
   display_title: 'Zalo Personal Secret Key'
-  description: 'The secret key used for Zalo Personal webhook signature verification'
+  description: 'Verifies the X-ZEvent-Signature of Zalo gateway webhooks (WEBHOOK_SECRET of the zalo-gateway service)'
   locked: false
   type: secret
 # ------- End of Zalo Personal Channel Related Config ------- #

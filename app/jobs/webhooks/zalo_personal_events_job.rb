@@ -3,7 +3,7 @@ class Webhooks::ZaloPersonalEventsJob < ApplicationJob
 
   retry_on Down::ConnectionError, Down::TimeoutError, wait: 5.seconds, attempts: 3
 
-  def perform(params = {}, signature: '', post_body: '')
+  def perform(params = {})
     params = deep_scrub(params).with_indifferent_access
     oa_id = params[:_accountId]
     channel = Channel::ZaloPersonal.find_by(oa_id: oa_id)
@@ -26,16 +26,6 @@ class Webhooks::ZaloPersonalEventsJob < ApplicationJob
     else
       value
     end
-  end
-
-  def validate_signature(params, post_body, signature)
-    app_id = params[:app_id]
-    timestamp = params[:timestamp]
-    oa_secret_key = ENV.fetch('ZALO_SECRET_KEY', nil)
-    raw_verify = "#{app_id}#{post_body}#{timestamp}#{oa_secret_key}"
-
-    hash = Digest::SHA256.hexdigest(raw_verify)
-    signature == "mac=#{hash}"
   end
 
   def process_event_params(channel, params)

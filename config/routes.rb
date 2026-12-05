@@ -139,6 +139,7 @@ Rails.application.routes.draw do
                 post :create
                 get :create
                 post :generate_qr
+                get :login_state
                 get :find_user
                 get :get_user_info
               end

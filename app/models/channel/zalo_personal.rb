@@ -124,28 +124,24 @@ class Channel::ZaloPersonal < ApplicationRecord
     raise
   end
 
+  def self.webhook_url
+    "#{ENV.fetch('FRONTEND_URL', '')}/webhooks/zalo_personal"
+  end
+
   def setup_webhooks
-    webhook_url = "#{ENV.fetch('FRONTEND_URL', '')}/webhooks/zalo_personal"
-
-    body = {
-      ownId: oa_id,
-      messageWebhookUrl: webhook_url,
-      groupEventWebhookUrl: webhook_url,
-      reactionWebhookUrl: webhook_url
-    }
-
     HTTParty.post(
       "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/account-webhook",
       headers: ZaloPersonal::ApiHelper.request_headers,
-      body: body.to_json
+      body: { ownId: oa_id, webhookUrl: self.class.webhook_url }.to_json
     )
   rescue StandardError => e
     Rails.logger.error "ZaloPersonal setup_webhooks failed for channel #{id}: #{e.message}"
   end
 
+  # Logs the account out of the gateway: stops its listener and drops its session and webhook.
   def teardown_webhooks
     HTTParty.delete(
-      "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/account-webhook/#{oa_id}",
+      "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/account/#{oa_id}",
       headers: ZaloPersonal::ApiHelper.request_headers
     )
   rescue StandardError => e

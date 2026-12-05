@@ -49,34 +49,29 @@ class Api::V1::Accounts::Channels::ZaloPersonalChannelsController < Api::V1::Acc
   end
 
   def generate_qr
-    proxy = params[:proxy]
-    url = "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/zalo-login"
-
-    body = {}
-    if proxy.present?
-      if proxy.start_with?('http://', 'https://', 'socks4://', 'socks5://')
-        body[:proxy] = proxy
-      else
-        # Auto parse format: IP:PORT:USER:PASS or IP:PORT
-        parts = proxy.split(':')
-        if parts.length == 4
-          ip, port, user, pass = parts
-          body[:proxy] = "http://#{user}:#{pass}@#{ip}:#{port}"
-        elsif parts.length == 2
-          body[:proxy] = "http://#{proxy}"
-        else
-          body[:proxy] = proxy
-        end
-      end
-    end
+    body = { webhookUrl: Channel::ZaloPersonal.webhook_url, proxy: normalized_proxy(params[:proxy]) }.compact
 
     response = HTTParty.post(
-      url,
+      "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/zalo-login",
       headers: ZaloPersonal::ApiHelper.request_headers,
       body: body.to_json
     )
 
     render json: response.parsed_response
+  rescue StandardError => e
+    handle_exception(e)
+    render json: { success: false, message: e.message }, status: :unprocessable_entity
+  end
+
+  # Status of a QR login started by generate_qr: pending, scanned, success (with ownId) or error.
+  def login_state
+    response = HTTParty.get(
+      "#{GlobalConfigService.load('ZALO_API_URL', nil)}/api/zalo-login/#{ERB::Util.url_encode(params[:session_id])}",
+      headers: ZaloPersonal::ApiHelper.request_headers,
+      timeout: 10
+    )
+
+    render json: response.parsed_response, status: response.code
   rescue StandardError => e
     handle_exception(e)
     render json: { success: false, message: e.message }, status: :unprocessable_entity
@@ -177,6 +172,19 @@ class Api::V1::Accounts::Channels::ZaloPersonalChannelsController < Api::V1::Acc
   end
 
   private
+
+  # Accepts a proxy URL, or IP:PORT and IP:PORT:USER:PASS.
+  def normalized_proxy(proxy)
+    return if proxy.blank?
+    return proxy if proxy.start_with?('http://', 'https://', 'socks4://', 'socks5://')
+
+    parts = proxy.split(':')
+    case parts.length
+    when 4 then "http://#{parts[2]}:#{parts[3]}@#{parts[0]}:#{parts[1]}"
+    when 2 then "http://#{proxy}"
+    else proxy
+    end
+  end
 
   def handle_exception(exception)
     ChatwootExceptionTracker.new(exception).capture_exception

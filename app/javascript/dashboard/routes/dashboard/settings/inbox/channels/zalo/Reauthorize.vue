@@ -4,9 +4,9 @@ import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import LoadingState from 'dashboard/components/widgets/LoadingState.vue';
 import { useAccount } from 'dashboard/composables/useAccount';
-import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import zalopersonalChannel from 'dashboard/api/channel/zalopersonalChannel';
+import { pollZaloLogin } from './pollZaloLogin';
 
 export default {
   components: {
@@ -18,6 +18,7 @@ export default {
       default: () => ({}),
     },
   },
+  emits: ['success'],
   setup() {
     const { accountId } = useAccount();
     return {
@@ -27,7 +28,7 @@ export default {
   },
   data() {
     return {
-      socket: null,
+      stopLoginPolling: null,
       countdownInterval: null,
       qrCode: '',
       isCreating: false,
@@ -60,10 +61,6 @@ export default {
     showLoader() {
       return this.oa_id === '' || this.isCreating;
     },
-    ...mapGetters({
-      // currentUser: 'getCurrentUser',
-      globalConfig: 'globalConfig/get',
-    }),
   },
   created() {
     // if (this.$route.query.code) this.getAccessToken();
@@ -75,6 +72,9 @@ export default {
       this.proxyUrl = this.inbox.provider_config.proxy_used;
     }
   },
+  beforeUnmount() {
+    this.stopPolling();
+  },
   methods: {
     startLogin() {
       this.generateQR();
@@ -83,9 +83,7 @@ export default {
       try {
         this.isGeneratingQR = true;
         this.qrCode = ''; // Clear old QR code
-        if (this.socket) {
-          this.socket.close();
-        }
+        this.stopPolling();
 
         const payload = {};
         if (this.proxyUrl) {
@@ -98,7 +96,7 @@ export default {
           this.qrCode = response.data.qrCodeImage;
           this.proxyUsed = response.data.proxyUsed;
           this.sessionId = response.data.sessionId;
-          this.connectWebSocket();
+          this.startPolling();
           this.hasLoginStarted = false;
           this.hasError = false;
         } else {
@@ -110,108 +108,57 @@ export default {
         this.isGeneratingQR = false;
       }
     },
-    connectWebSocket() {
-      // Đóng kết nối WebSocket cũ nếu có
-      if (this.socket) {
-        this.socket.close();
+    startPolling() {
+      this.stopLoginPolling = pollZaloLogin(this.sessionId, {
+        onSuccess: this.onLoginSuccess,
+        onError: this.onLoginError,
+      });
+    },
+    stopPolling() {
+      if (this.stopLoginPolling) this.stopLoginPolling();
+      this.stopLoginPolling = null;
+    },
+    onLoginError(error) {
+      useAlert(
+        error
+          ? this.$t('INBOX_MGMT.ADD.ZALO_PERSONAL.LOGIN_FAILED', { error })
+          : this.$t('INBOX_MGMT.ADD.ZALO_PERSONAL.LOGIN_EXPIRED')
+      );
+      this.hasLoginStarted = false;
+      this.qrCode = '';
+    },
+    async onLoginSuccess(ownId) {
+      this.emptyStateMessage = this.$t(
+        'INBOX_MGMT.ADD.ZALO_PERSONAL.LOGIN_SUCCESS'
+      );
+      this.hasLoginStarted = true;
+      this.hasError = false;
+      this.oa_id = ownId;
+      this.access_token = ownId;
+      this.refresh_token = ownId;
+      this.expires_in = 90000;
+
+      if (this.inbox && this.inbox.id) {
+        await this.$store
+          .dispatch('inboxes/updateInbox', {
+            id: this.inbox.id,
+            formData: false,
+            channel: {
+              oa_access_token: this.access_token,
+              refresh_token: this.refresh_token,
+              expires_in: this.expires_in,
+              provider_config: {
+                ...(this.inbox.provider_config || {}),
+                proxy_used: this.proxyUsed,
+              },
+            },
+          })
+          .catch(error => {
+            // eslint-disable-next-line no-console
+            console.error('Failed to update inbox proxy:', error);
+          });
       }
-      // Xác định URL WebSocket dựa trên URL hiện tại
-      // const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${window.shopizConfig?.zaloApiUrl.replace('https', 'wss').replace('http', 'ws')}/ws`;
-      console.log('Đang kết nối đến WebSocket tại:', wsUrl);
-      try {
-        this.socket = new WebSocket(wsUrl);
-        this.socket.onopen = function () {
-          console.log('WebSocket đã kết nối');
-          this.hasError = false;
-          this.emptyStateMessage =
-            'Kết nối WebSocket thành công. Vui lòng quét mã QR để đăng nhập.';
-        }.bind(this);
-        this.socket.onmessage = async function (event) {
-          const msgStr = event.data;
-
-          if (msgStr.startsWith('login_success:')) {
-            const items = msgStr.split(':');
-            const receivedSessionId = items[1];
-
-            // Kiểm tra session ID có khớp không
-            if (receivedSessionId !== this.sessionId) {
-              return;
-            }
-
-            console.log('Đăng nhập thành công qua WebSocket', event);
-            this.emptyStateMessage =
-              'Đăng nhập thành công. Đang tải danh sách hội thoại';
-            this.hasLoginStarted = true;
-            this.hasError = false;
-
-            const ownId = items[2];
-            this.oa_id = ownId;
-            this.access_token = this.oa_id;
-            this.refresh_token = this.oa_id;
-            this.expires_in = 90000;
-            console.log(
-              'Tài khoản vừa đăng nhập thành công có ID là (ownId):',
-              ownId
-            );
-
-            if (this.inbox && this.inbox.id) {
-              try {
-                const payload = {
-                  id: this.inbox.id,
-                  formData: false,
-                  channel: {
-                    oa_access_token: this.access_token,
-                    refresh_token: this.refresh_token,
-                    expires_in: this.expires_in,
-                    provider_config: {
-                      ...(this.inbox.provider_config || {}),
-                      proxy_used: this.proxyUsed,
-                    },
-                  },
-                };
-                await this.$store
-                  .dispatch('inboxes/updateInbox', payload)
-                  .catch(error => {
-                    console.error('Failed to update inbox proxy:', error);
-                  });
-              } catch (error) {
-                console.error('Update inbox error:', error);
-              }
-            }
-            this.$emit('success');
-          } else if (msgStr.startsWith('login_error:')) {
-            const items = msgStr.split(':');
-            const receivedSessionId = items[1];
-
-            if (receivedSessionId !== this.sessionId) {
-              return;
-            }
-
-            const errorMessage = items.slice(2).join(':'); // Mọi text phía sau là message
-            useAlert(`Đăng nhập thất bại: ${errorMessage}`);
-            this.hasLoginStarted = false; // Reset to allow regenerating QR
-            this.isGeneratingQR = false;
-            this.qrCode = ''; // Clear failed QR code
-          }
-        }.bind(this);
-
-        this.socket.onerror = function (error) {
-          console.error('Lỗi WebSocket:', error);
-          this.hasError = true;
-          this.errorStateMessage = 'Lỗi kết nối WebSocket.Thử kết nối lại.';
-        }.bind(this);
-
-        this.socket.onclose = function () {
-          console.log('WebSocket đã đóng kết nối');
-          this.hasError = true;
-          this.errorStateMessage = 'Kết nối WebSocket đã đóng.';
-        }.bind(this);
-      } catch (err) {
-        console.error('Lỗi khi tạo WebSocket:', err);
-        this.hasError = true;
-        this.errorStateMessage = 'Không thể tạo kết nối WebSocket.';
-      }
+      this.$emit('success');
     },
     reloadPage() {
       window.location.reload();

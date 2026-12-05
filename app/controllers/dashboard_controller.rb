@@ -67,7 +67,7 @@ class DashboardController < ActionController::Base
       WHATSAPP_CONFIGURATION_ID: GlobalConfigService.load('WHATSAPP_CONFIGURATION_ID', ''),
       IS_ENTERPRISE: ChatwootApp.enterprise?,
       ZALO_OA_APP_ID: GlobalConfigService.load('ZALO_OA_APP_ID', ''),
-      ZALO_API_URL: GlobalConfigService.load('ZALO_API_URL', ''),
+      ZALO_PERSONAL_CONFIGURED: zalo_personal_configured?,
       TIKTOK_SHOP_APP_ID: GlobalConfigService.load('TIKTOK_SHOP_APP_ID', ''),
       GIT_SHA: GIT_HASH,
       ALLOWED_LOGIN_METHODS: allowed_login_methods,
@@ -83,6 +83,11 @@ class DashboardController < ActionController::Base
       CHANNEL_STATUS_TELEGRAM: GlobalConfigService.load('CHANNEL_STATUS_TELEGRAM', 'published'),
       CHANNEL_STATUS_WEBSITE: GlobalConfigService.load('CHANNEL_STATUS_WEBSITE', 'published')
     }
+  end
+
+  # The gateway URL is internal to the deployment; the browser only needs to know it is set.
+  def zalo_personal_configured?
+    GlobalConfigService.load('ZALO_API_URL', '').present?
   end
 
   def allowed_login_methods
